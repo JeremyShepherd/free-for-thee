@@ -117,6 +117,11 @@ app.post('/api/posts', (req, res) => {
   const title = cleanStr(b.title, 140);
   const type = TYPES.includes(b.type) ? b.type : 'note';
   if (!title) return res.status(400).json({ error: 'title is required' });
+  // Terms: offering work requires agreeing that paid work is done only by a
+  // legal business with a valid business license and proof of residence.
+  if (type === 'offer' && b.termsAgreed !== true) {
+    return res.status(400).json({ error: 'terms agreement is required to offer work' });
+  }
   const row = db.prepare(`
     INSERT INTO posts (title, type, area, pay, urgency, description, author)
     VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING *`).get(
