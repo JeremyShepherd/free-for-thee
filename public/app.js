@@ -8,6 +8,15 @@ const formError = document.getElementById('form-error');
 const micBtn = document.getElementById('mic-btn');
 const micStatus = document.getElementById('mic-status');
 const showClosedEl = document.getElementById('show-closed');
+const typeEl = document.getElementById('f-type');
+const termsRow = document.getElementById('terms-row');
+const termsBox = document.getElementById('f-terms');
+
+function syncTermsRow() {
+  termsRow.hidden = typeEl.value !== 'offer';
+}
+typeEl.addEventListener('change', syncTermsRow);
+syncTermsRow();
 
 let posts = [];          // all posts from server
 let filter = 'all';      // all | matches | need | offer | free | recommend | note
@@ -197,6 +206,14 @@ form.addEventListener('submit', async ev => {
     author: document.getElementById('f-author').value.trim() || 'Neighbor',
   };
   if (!payload.title) { formError.textContent = 'Give your post a title.'; formError.hidden = false; return; }
+  if (payload.type === 'offer') {
+    if (!termsBox.checked) {
+      formError.textContent = 'To offer work, check the box agreeing to the Terms — paid work requires a legal business with a valid business license and proof of residence.';
+      formError.hidden = false;
+      return;
+    }
+    payload.termsAgreed = true;
+  }
   const r = await fetch('/api/posts', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -204,6 +221,7 @@ form.addEventListener('submit', async ev => {
   if (!r.ok) { formError.textContent = 'Could not post. Try again.'; formError.hidden = false; return; }
   form.reset();
   document.getElementById('f-type').value = 'need';
+  syncTermsRow();
   await refresh();
   window.scrollTo({ top: document.querySelector('.board').offsetTop, behavior: 'smooth' });
 });
@@ -266,6 +284,7 @@ if (!SpeechRec) {
       const parsed = parseSpoken(transcript);
       document.getElementById('f-title').value = parsed.title;
       document.getElementById('f-type').value = parsed.type;
+      syncTermsRow();
       document.getElementById('f-area').value = parsed.area;
       document.getElementById('f-pay').value = parsed.pay;
       document.getElementById('f-urgency').value = parsed.urgency;
@@ -283,3 +302,8 @@ if (!SpeechRec) {
 }
 
 refresh();
+
+/* ---------- installable app (PWA) ---------- */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}

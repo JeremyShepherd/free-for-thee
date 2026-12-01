@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free For Thee — Neighbors Helping Neighbors</title>
 <meta name="description" content="A free neighbor board for your neighborhood. Post what you need, offer what you can do. No fees, no ads, no accounts.">
+<meta name="theme-color" content="#2e7d32">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -59,6 +63,10 @@
       <label>Details
         <textarea id="f-desc" rows="3" maxlength="2000" placeholder="What do you need, or what can you do? When, where, anything people should know."></textarea>
       </label>
+      <label id="terms-row" class="terms-row" hidden>
+        <input type="checkbox" id="f-terms">
+        <span>If I'm offering paid work, I'm a legal business with a valid business license and proof of residence. I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms of Use</a>.</span>
+      </label>
       <button type="submit" class="primary-btn">Post it — free</button>
       <p id="form-error" class="error" role="alert" hidden></p>
     </form>
@@ -83,6 +91,7 @@
 <footer class="site-footer">
   <p>Made by a local neighbor who works with his hands.<br>
   Free For Thee is free for everybody — no fees, no ads, no selling your info. Be kind, be safe, meet in public when you can.</p>
+  <p><a href="/terms.html">Terms of Use</a> · <a href="/privacy.html">Privacy Policy</a></p>
 </footer>
 
 <script src="/app.js"></script>
